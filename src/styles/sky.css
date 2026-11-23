@@ -17,7 +17,13 @@
   display: grid;
   place-items: center;
   z-index: 1000;
-  transition: opacity 600ms var(--ease-standard, ease);
+  transition: opacity 400ms var(--ease-standard, ease), visibility 400ms var(--ease-standard, ease);
+}
+#preloader.dismissed {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  display: none !important;
 }
 .preloader-pill {
   display: inline-flex;

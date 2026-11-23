@@ -1,4 +1,24 @@
 // Aftertone v2.7.0 — boots the 3D Sky scene and wires UI
+
+// Hard failsafe timeout: Guarantee preloader vanishes within 1200ms unconditionally
+if (typeof window.__dismissPreloader === 'function') {
+  setTimeout(window.__dismissPreloader, 1200);
+} else {
+  window.__dismissPreloader = function () {
+    const preloader = document.getElementById('preloader');
+    if (preloader && !preloader.__dismissed) {
+      preloader.__dismissed = true;
+      preloader.classList.add('dismissed');
+      preloader.style.opacity = '0';
+      preloader.style.pointerEvents = 'none';
+      setTimeout(() => {
+        if (preloader.parentNode) preloader.remove();
+      }, 450);
+    }
+  };
+  setTimeout(window.__dismissPreloader, 1200);
+}
+
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
@@ -15,13 +35,28 @@ import './scripts/michael-widget.js';
 import './scripts/accordion.js';
 import './scripts/modals.js';
 
-const scene = new SkyScene();
-const scrubEl = document.getElementById('laptop-scrub-canvas');
-const scrub = scrubEl ? new HeroScrub() : null;
-const bento = new BentoDemos();
-
-// Mount Liquid Glass buttons into [data-liquid-glass] targets
-mountGlass();
+let scene, scrub, bento;
+try {
+  scene = new SkyScene();
+} catch (e) {
+  console.warn('[main] SkyScene init:', e);
+}
+try {
+  const scrubEl = document.getElementById('laptop-scrub-canvas');
+  scrub = scrubEl ? new HeroScrub() : null;
+} catch (e) {
+  console.warn('[main] HeroScrub init:', e);
+}
+try {
+  bento = new BentoDemos();
+} catch (e) {
+  console.warn('[main] BentoDemos init:', e);
+}
+try {
+  mountGlass();
+} catch (e) {
+  console.warn('[main] mountGlass init:', e);
+}
 
 // Sky Chapter HUD wiring
 let currentChapterIndex = 0;
@@ -46,7 +81,7 @@ function scrollToChapter(index) {
 }
 
 const hudCurrent = document.getElementById('hud-current');
-if (hudCurrent) {
+if (hudCurrent && scene) {
   hudCurrent.addEventListener('click', (e) => {
     e.preventDefault();
     scene.lightbox.open(currentChapterIndex, WINDOWS);
@@ -69,21 +104,16 @@ document.getElementById('hud-next')?.addEventListener('click', (e) => {
 
 // Fade out preloader once the sky is ready
 const hidePreloader = () => {
-  const preloader = document.getElementById('preloader');
-  if (preloader) {
-    preloader.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-    preloader.style.opacity = '0';
-    preloader.style.pointerEvents = 'none';
-    setTimeout(() => {
-      if (preloader.parentNode) preloader.remove();
-    }, 650);
+  if (typeof window.__dismissPreloader === 'function') {
+    window.__dismissPreloader();
   }
   if (scrub) scrub.start();
 };
 
-if (document.readyState === 'complete') {
-  hidePreloader();
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  setTimeout(hidePreloader, 300);
 } else {
+  document.addEventListener('DOMContentLoaded', () => setTimeout(hidePreloader, 300));
   window.addEventListener('load', hidePreloader);
 }
 

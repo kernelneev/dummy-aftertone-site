@@ -16,8 +16,8 @@
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }
     </script>
-    <script type="module" crossorigin src="/assets/main-daVHP3zE.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-rqplKPgN.css">
+    <script type="module" crossorigin src="/assets/main-CtqMWY3i.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-DhJmM9Ho.css">
     <link rel="stylesheet" crossorigin href="/assets/modals-Blgr4Rfx.css">
   </head>
   <body>
@@ -28,6 +28,27 @@
         <span>Loading the sky</span>
       </div>
     </div>
+    <script>
+      (function() {
+        window.__dismissPreloader = function() {
+          var p = document.getElementById('preloader');
+          if (p && !p.__dismissed) {
+            p.__dismissed = true;
+            p.style.transition = 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+            p.style.opacity = '0';
+            p.style.pointerEvents = 'none';
+            p.style.visibility = 'hidden';
+            setTimeout(function() {
+              if (p && p.parentNode) {
+                p.parentNode.removeChild(p);
+              }
+            }, 450);
+          }
+        };
+        // Unconditional hard failsafe: preloader NEVER blocks longer than 1200ms
+        setTimeout(window.__dismissPreloader, 1200);
+      })();
+    </script>
 
     <!-- Fixed header -->
     <header class="navbar">

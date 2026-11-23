@@ -62,31 +62,40 @@ export class HeroScrub {
     this.lastDrawnFrame = -1;
 
     // Decode frame 0 immediately for instant first paint
-    this._decodeBitmap(0).then((bm) => {
-      if (!bm) return;
-      this.frameBitmaps.set(0, bm);
-      this.decoded.add(0);
-      this.activeBitmap = bm;
-      this.dirty = true;
-      const w = this.canvas.width;
-      const h = this.canvas.height;
-      console.log(`[hero-scrub] frame 1 ready (${w} x ${h})`);
-      this.drawFrame(0);
-      this.lastDrawnFrame = 0;
-
-      // Smoothly fade out the "Loading the sky" preloader pill once frame 1 is painted
-      const preloader = document.getElementById('preloader');
-      if (preloader) {
-        preloader.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-        preloader.style.opacity = '0';
-        preloader.style.pointerEvents = 'none';
-        setTimeout(() => {
-          if (preloader.parentNode) preloader.remove();
-        }, 650);
-      }
-
-      this._startLoop();
-    });
+    this._decodeBitmap(0)
+      .then((bm) => {
+        if (bm) {
+          this.frameBitmaps.set(0, bm);
+          this.decoded.add(0);
+          this.activeBitmap = bm;
+          this.dirty = true;
+          const w = this.canvas.width;
+          const h = this.canvas.height;
+          console.log(`[hero-scrub] frame 1 ready (${w} x ${h})`);
+          this.drawFrame(0);
+          this.lastDrawnFrame = 0;
+        }
+      })
+      .catch((err) => {
+        console.warn('[hero-scrub] frame 0 decode error:', err);
+      })
+      .finally(() => {
+        // Dismiss preloader the instant frame 0 finishes OR errors
+        if (typeof window.__dismissPreloader === 'function') {
+          window.__dismissPreloader();
+        } else {
+          const preloader = document.getElementById('preloader');
+          if (preloader) {
+            preloader.classList.add('dismissed');
+            preloader.style.opacity = '0';
+            preloader.style.pointerEvents = 'none';
+            setTimeout(() => {
+              if (preloader.parentNode) preloader.remove();
+            }, 450);
+          }
+        }
+        this._startLoop();
+      });
 
     // Decode every 4th frame first for instant scrub coverage, then fill rest
     const everyNth = [];
@@ -114,17 +123,22 @@ export class HeroScrub {
   }
 
   async _decodeBitmap(index) {
-    if (this.decoded.has(index) || this.decoding.has(index)) return;
+    if (this.decoded.has(index) || this.decoding.has(index)) return null;
     this.decoding.add(index);
     try {
       const resp = await fetch(this._framePath(index));
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status} for ${this._framePath(index)}`);
+      }
       const blob = await resp.blob();
       const bm = await createImageBitmap(blob);
       this.decoding.delete(index);
       return bm;
     } catch (e) {
       this.decoding.delete(index);
-      console.error(`[hero-scrub] decode error: ${this._framePath(index)}`);
+      if (index === 0) {
+        console.warn(`[hero-scrub] decode error: ${this._framePath(index)}`, e.message);
+      }
       return null;
     }
   }
