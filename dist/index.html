@@ -16,9 +16,9 @@
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }
     </script>
-    <script type="module" crossorigin src="/assets/main-CtqMWY3i.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-DhJmM9Ho.css">
-    <link rel="stylesheet" crossorigin href="/assets/modals-Blgr4Rfx.css">
+    <script type="module" crossorigin src="/assets/main-CU-fQ7lT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-DlMrBKrl.css">
+    <link rel="stylesheet" crossorigin href="/assets/modals-dQV0nW3o.css">
   </head>
   <body>
     <!-- Preloader -->
@@ -34,15 +34,13 @@
           var p = document.getElementById('preloader');
           if (p && !p.__dismissed) {
             p.__dismissed = true;
-            p.style.transition = 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
-            p.style.opacity = '0';
+            p.classList.add('dismissed');
+            p.style.display = 'none';
             p.style.pointerEvents = 'none';
             p.style.visibility = 'hidden';
-            setTimeout(function() {
-              if (p && p.parentNode) {
-                p.parentNode.removeChild(p);
-              }
-            }, 450);
+            if (p.parentNode) {
+              p.parentNode.removeChild(p);
+            }
           }
         };
         // Unconditional hard failsafe: preloader NEVER blocks longer than 1200ms
@@ -77,16 +75,15 @@
         <div class="sky-hero-overlay">
           <div class="sky-hero-center">
             <h1 class="sky-hero-headline">
-              <span>Made for your PC.</span>
-              <span>Tuned to your music.</span>
-              <span class="sky-hero-accent">Floats at the top of your screen.</span>
+              <span class="headline-serif">A record player </span>
+              <strong class="headline-bold">for your PC.</strong>
             </h1>
             <p class="sky-hero-subtitle">
-              Always within reach, never in the way. Your music in a floating glass island, on your desktop, and in real-time lyrics.
+              Your music at the top of the screen, on the desktop and in full-screen clock view. For Spotify and Apple Music.
             </p>
             <div class="sky-hero-ctas">
-              <a class="btn-download" href="/download.html">Download for Windows</a>
-              <button class="btn-buy" type="button" data-liquid-glass data-open-purchase>Buy Aftertone</button>
+              <a class="btn-download hero-download" href="/download.html">Download for Windows</a>
+              <button class="btn-buy hero-buy" type="button" data-liquid-glass data-over-light="true" data-open-purchase>Buy Aftertone</button>
             </div>
             <p class="sky-hero-footnote">Free for 2 days. One-time purchase.</p>
           </div>
@@ -99,7 +96,7 @@
         <!-- Floating Chapter HUD at bottom-center -->
         <div class="sky-hud" id="sky-hud" aria-label="Showcase chapters">
           <button class="sky-hud-nav" id="hud-prev" type="button" aria-label="Previous chapter">←</button>
-          <button class="sky-hud-pill" id="hud-current" type="button" data-liquid-glass>
+          <button class="sky-hud-pill" id="hud-current" type="button">
             <span class="hud-index">01 / 12</span>
             <span class="hud-sep">·</span>
             <span class="hud-title">The island</span>
@@ -141,18 +138,40 @@
         <h2>Good to know.</h2>
         <div class="good-grid">
           <article class="know-card">
+            <div class="know-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 3.5L10.5 2.5V11H3V3.5ZM3 13H10.5V21.5L3 20.5V13ZM12 2.3L21 1V11H12V2.3ZM12 13H21V23L12 21.7V13Z"/>
+              </svg>
+            </div>
             <h3>Windows 10 or 11</h3>
             <p>Any 64-bit PC. Single portable executable, zero installer bloat.</p>
           </article>
           <article class="know-card">
+            <div class="know-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
             <h3>No Spotify login</h3>
             <p>Reads local Windows media sessions directly — no OAuth, no API keys.</p>
           </article>
           <article class="know-card">
+            <div class="know-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
             <h3>Pay once</h3>
             <p>Free for 2 days, then yours to keep. Every update is free.</p>
           </article>
           <article class="know-card">
+            <div class="know-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </div>
             <h3>Private</h3>
             <p>No account, no analytics, no tracking.</p>
           </article>
@@ -182,22 +201,22 @@
                 <rect x="20" y="40" width="360" height="110" rx="24" fill="url(#islandGrad)" opacity="0.12" filter="url(#islandGlow)" />
                 <circle cx="75" cy="95" r="32" fill="url(#islandGrad)" />
                 <circle cx="75" cy="95" r="24" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6" />
-                <text x="130" y="72" fill="#111113" font-family="var(--font-sans)" font-size="16" font-weight="600" letter-spacing="-0.035em">Low Sun — Aftertone Ensemble</text>
-                <text x="130" y="96" fill="#5a5a60" font-family="var(--font-sans)" font-size="13" opacity="0.8">Floating island · Liquid Glass</text>
-                <g transform="translate(270, 70)">
-                  <rect x="0" y="0" width="8" height="24" fill="#111113" class="eq-bar" style="animation: eq1 1.2s ease-in-out infinite;" />
-                  <rect x="14" y="0" width="8" height="36" fill="#111113" class="eq-bar" style="animation: eq2 1s ease-in-out infinite;" />
-                  <rect x="28" y="0" width="8" height="18" fill="#111113" class="eq-bar" style="animation: eq3 1.4s ease-in-out infinite;" />
-                  <rect x="42" y="0" width="8" height="30" fill="#111113" class="eq-bar" style="animation: eq4 1.1s ease-in-out infinite;" />
+                <text x="130" y="72" fill="#ffffff" font-family="var(--font-sans)" font-size="16" font-weight="600" letter-spacing="-0.035em">Low Sun — Aftertone Ensemble</text>
+                <text x="130" y="96" fill="rgba(255,255,255,0.72)" font-family="var(--font-sans)" font-size="13">Floating island · Liquid Glass</text>
+                <g transform="translate(265, 76)">
+                  <rect x="0" y="0" width="6" height="24" fill="url(#islandGrad)" rx="3" class="eq-bar" style="animation: eq1 1.2s ease-in-out infinite;" />
+                  <rect x="12" y="0" width="6" height="36" fill="url(#islandGrad)" rx="3" class="eq-bar" style="animation: eq2 1s ease-in-out infinite;" />
+                  <rect x="24" y="0" width="6" height="18" fill="url(#islandGrad)" rx="3" class="eq-bar" style="animation: eq3 1.4s ease-in-out infinite;" />
+                  <rect x="36" y="0" width="6" height="30" fill="url(#islandGrad)" rx="3" class="eq-bar" style="animation: eq4 1.1s ease-in-out infinite;" />
                 </g>
-                <circle cx="345" cy="95" r="16" fill="#111113" />
-                <polygon points="339,88 353,95 339,102" fill="#ffffff" />
+                <circle cx="345" cy="95" r="16" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="1" />
+                <polygon points="341,89 353,95 341,101" fill="#ffffff" />
               </svg>
               <style>
-                @keyframes eq1 { 0%,100%{height:24;} 50%{height:14;} }
-                @keyframes eq2 { 0%,100%{height:36;} 50%{height:22;} }
-                @keyframes eq3 { 0%,100%{height:18;} 50%{height:30;} }
-                @keyframes eq4 { 0%,100%{height:30;} 50%{height:18;} }
+                @keyframes eq1 { 0%,100%{height:24px;} 50%{height:14px;} }
+                @keyframes eq2 { 0%,100%{height:36px;} 50%{height:22px;} }
+                @keyframes eq3 { 0%,100%{height:18px;} 50%{height:30px;} }
+                @keyframes eq4 { 0%,100%{height:30px;} 50%{height:18px;} }
               </style>
             </div>
             <div class="bento-caption">
@@ -403,11 +422,31 @@
           <!-- 7. Edge — span 6, light -->
           <div id="card-edge" class="bento-card span-6 light">
             <div class="bento-media edge-stage">
-              <svg width="100%" height="100%" viewBox="0 0 260 220" preserveAspectRatio="xMidYMid slice">
-                <rect x="0" y="0" width="260" height="220" fill="#ffffff" />
-                <rect x="240" y="80" width="8" height="60" rx="4" fill="#111113" opacity="0.15" />
-                <rect x="244" y="96" width="4" height="28" rx="2" fill="#111113" opacity="0.4" />
-                <text x="20" y="110" fill="#5a5a60" font-family="var(--font-sans)" font-size="12">Right-edge handle</text>
+              <svg width="100%" height="100%" viewBox="0 0 260 160" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="bezelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="85%" stop-color="#f4f4f2"/>
+                    <stop offset="100%" stop-color="#dadad6"/>
+                  </linearGradient>
+                  <filter id="sliderGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="3" result="b"/>
+                    <feComposite in="SourceGraphic" in2="b" operator="over"/>
+                  </filter>
+                </defs>
+                <rect x="0" y="0" width="260" height="160" fill="url(#bezelGrad)"/>
+                <!-- Bezel border edge -->
+                <line x1="244" y1="0" x2="244" y2="160" stroke="#111113" stroke-width="2" opacity="0.12"/>
+                <!-- Frosted glass edge slider handle -->
+                <rect x="236" y="36" width="16" height="88" rx="8" fill="rgba(255,255,255,0.92)" stroke="rgba(17,17,19,0.15)" stroke-width="1" filter="url(#sliderGlow)"/>
+                <rect x="242" y="52" width="4" height="52" rx="2" fill="#0071e3"/>
+                <!-- Volume icon preview -->
+                <g transform="translate(176, 68)" opacity="0.6">
+                  <path d="M0 6 L6 6 L12 0 L12 20 L6 14 L0 14 Z" fill="#111113"/>
+                  <path d="M15 5 C17 8, 17 12, 15 15" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+                <text x="24" y="80" fill="#111113" font-family="var(--font-sans)" font-size="13" font-weight="600">Screen-edge slider</text>
+                <text x="24" y="98" fill="#5a5a60" font-family="var(--font-sans)" font-size="11">Slide inwards from bezel</text>
               </svg>
             </div>
             <div class="bento-caption">
@@ -428,10 +467,34 @@
           <!-- 8. Diary — span 6, light -->
           <div id="card-diary" class="bento-card span-6 light">
             <div class="bento-media diary-stage">
-              <svg width="100%" height="100%" viewBox="0 0 260 220" preserveAspectRatio="xMidYMid slice">
-                <rect x="0" y="0" width="260" height="220" fill="#ffffff" />
-                <text x="20" y="56" fill="#111113" font-family="var(--font-sans)" font-size="13" font-weight="600">Listening Diary</text>
-                <text x="20" y="74" fill="#5a5a60" font-family="var(--font-sans)" font-size="11">Latest 300 tracks, stored locally</text>
+              <svg width="100%" height="100%" viewBox="0 0 260 160" preserveAspectRatio="xMidYMid meet">
+                <rect x="0" y="0" width="260" height="160" fill="#ffffff" />
+                <!-- Track art queue tiles -->
+                <g transform="translate(18, 20)">
+                  <rect x="0" y="0" width="46" height="46" rx="8" fill="#141418"/>
+                  <circle cx="23" cy="23" r="14" fill="#FFB067"/>
+                  <circle cx="23" cy="23" r="4" fill="#ffffff"/>
+                </g>
+                <g transform="translate(74, 20)">
+                  <rect x="0" y="0" width="46" height="46" rx="8" fill="#1a1a2e"/>
+                  <circle cx="23" cy="23" r="14" fill="#9A6BFF"/>
+                  <circle cx="23" cy="23" r="4" fill="#ffffff"/>
+                </g>
+                <g transform="translate(130, 20)">
+                  <rect x="0" y="0" width="46" height="46" rx="8" fill="#0f172a"/>
+                  <circle cx="23" cy="23" r="14" fill="#FF5F8F"/>
+                  <circle cx="23" cy="23" r="4" fill="#ffffff"/>
+                </g>
+                <g transform="translate(186, 20)">
+                  <rect x="0" y="0" width="46" height="46" rx="8" fill="#1c1917"/>
+                  <circle cx="23" cy="23" r="14" fill="#38BDF8"/>
+                  <circle cx="23" cy="23" r="4" fill="#ffffff"/>
+                </g>
+                <!-- Timeline status bar -->
+                <line x1="18" y1="84" x2="242" y2="84" stroke="#efefec" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="97" cy="84" r="5" fill="#111113"/>
+                <text x="18" y="114" fill="#111113" font-family="var(--font-sans)" font-size="13" font-weight="600">300 Local Sessions</text>
+                <text x="18" y="132" fill="#5a5a60" font-family="var(--font-sans)" font-size="11">Persisted locally · Zero telemetry</text>
               </svg>
             </div>
             <div class="bento-caption">
@@ -454,8 +517,8 @@
             </div>
           </div>
 
-          <!-- Phase 3 placeholder -->
-          <div id="michael-slot" class="bento-card span-12 dark michael-slot"></div>
+          <!-- Phase 3 Michael keycap widget -->
+          <div id="michael-slot" class="michael-slot span-12"></div>
         </div>
       </section>
 
@@ -567,26 +630,29 @@
       <!-- Section 8 — Closing CTA Band & Oversized Editorial Footer -->
       <section class="close-8">
         <div class="container">
-          <h2 class="feature-hed">Every song, as a record.</h2>
-          <p class="close-sub">Pay once and keep it. Every update is free.</p>
-          <div class="close-ctas">
-            <a href="/download.html" class="btn-download">Download for Windows</a>
-            <button class="btn-buy" type="button" data-liquid-glass data-open-purchase>Purchase · $11.99</button>
+          <div class="close-card">
+            <div class="ringed-disc close-disc"></div>
+            <h2 class="close-hed">Every song, as a record.</h2>
+            <p class="close-sub">Pay once and keep it. Every update is free.</p>
+            <div class="close-ctas">
+              <a href="/download.html" class="btn-download">Download for Windows</a>
+              <button class="btn-buy" type="button" data-liquid-glass data-open-purchase>Purchase · $11.99</button>
+            </div>
+            <p class="close-foot">Windows 10 or 11 (64-bit) · Portable .exe · Spotify &amp; Apple Music</p>
           </div>
-          <p class="close-foot">Windows 10 or 11 (64-bit) · Portable .exe · Spotify &amp; Apple Music</p>
         </div>
       </section>
       <footer class="site-footer">
         <div class="container">
-          <div class="footer-row">
+          <div class="footer-pills-row">
             <div class="footer-links">
-              <a href="/download.html">Download</a>
-              <a href="#accordion-faq">Questions</a>
-              <a href="/privacy.html">Privacy</a>
-              <a href="/terms.html">Terms</a>
-              <a href="/changelog.html">Changelog</a>
-              <a href="https://github.com">GitHub</a>
-              <a href="mailto:support@aftertone.example">Support</a>
+              <a href="/download.html" class="footer-pill">Download</a>
+              <a href="#accordion-faq" class="footer-pill">Questions</a>
+              <a href="/privacy.html" class="footer-pill">Privacy</a>
+              <a href="/terms.html" class="footer-pill">Terms</a>
+              <a href="/changelog.html" class="footer-pill">Changelog</a>
+              <a href="https://github.com" class="footer-pill">GitHub</a>
+              <a href="mailto:support@aftertone.example" class="footer-pill">Support</a>
             </div>
             <div class="footer-copy">© 2026 Aftertone. All rights reserved.</div>
           </div>

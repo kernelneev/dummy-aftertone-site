@@ -87,11 +87,9 @@ export class HeroScrub {
           const preloader = document.getElementById('preloader');
           if (preloader) {
             preloader.classList.add('dismissed');
-            preloader.style.opacity = '0';
+            preloader.style.display = 'none';
             preloader.style.pointerEvents = 'none';
-            setTimeout(() => {
-              if (preloader.parentNode) preloader.remove();
-            }, 450);
+            if (preloader.parentNode) preloader.remove();
           }
         }
         this._startLoop();

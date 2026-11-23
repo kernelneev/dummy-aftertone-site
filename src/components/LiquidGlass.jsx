@@ -463,6 +463,9 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
           inset: 0,
           borderRadius: `${cornerRadius}px`,
           pointerEvents: 'none',
+          backgroundColor: overLight
+            ? 'rgba(17, 17, 19, 0.52)'
+            : 'rgba(255, 255, 255, 0.72)',
           backdropFilter: backdropFilterValue,
           WebkitBackdropFilter: backdropFilterValue,
           filter: isFirefox ? 'none' : `url(#${filterId})`,
@@ -485,7 +488,9 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
             inset -1.5px 0 2px rgba(255, 255, 255, 0.35),
             0 4px 16px rgba(17, 17, 19, 0.08)
           `,
-          border: '1px solid rgba(255, 255, 255, 0.22)',
+          border: overLight
+            ? '1px solid rgba(255, 255, 255, 0.35)'
+            : '1px solid rgba(255, 255, 255, 0.85)',
           zIndex: 1,
         }}
       />

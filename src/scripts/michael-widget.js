@@ -185,7 +185,7 @@
                 <!-- eyes -->
                 <circle cx="34" cy="46" r="5" fill="#111113" id="michael-eye-l" />
                 <circle cx="62" cy="46" r="5" fill="#111113" id="michael-eye-r" />
-                <rect x="30" y="58" width="36" h="6" rx="3" fill="#111113" id="michael-mouth" />
+                <rect x="30" y="58" width="36" height="6" rx="3" fill="#111113" id="michael-mouth" />
                 <!-- rosy cheeks (excited) -->
                 <circle cx="22" cy="56" r="10" fill="url(#michaelCheek)" opacity="0" id="michael-cheek-l" />
                 <circle cx="74" cy="56" r="10" fill="url(#michaelCheek)" opacity="0" id="michael-cheek-r" />

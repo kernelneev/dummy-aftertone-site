@@ -39,52 +39,108 @@ export class BentoDemos {
   _wireBeatGlow() {
     const card = document.getElementById('card-beatglow');
     if (!card) return;
-    const glow = card.querySelector('[data-beatglow-glow]');
+    const stage = card.querySelector('.beatglow-stage');
     const pills = card.querySelectorAll('[data-beatglow-mode]');
     const modes = ['Rim', 'Edges', 'Corners', 'Sides'];
-    let modeIndex = 0;
-    const apply = (mode) => {
-      if (!glow) return;
-      glow.removeAttribute('class');
-      glow.classList.add('glow-pattern', `pattern-${mode.toLowerCase()}`);
+
+    const renderPattern = (mode) => {
       pills.forEach((p) => {
         p.setAttribute('aria-pressed', p.dataset.beatglowMode === mode);
       });
+      if (!stage) return;
+
+      let patternSvg = '';
+      if (mode === 'Edges') {
+        patternSvg = `
+          <line x1="28" y1="24" x2="172" y2="24" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />
+          <line x1="28" y1="196" x2="172" y2="196" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />`;
+      } else if (mode === 'Corners') {
+        patternSvg = `
+          <path d="M 24 48 L 24 24 L 48 24" fill="none" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />
+          <path d="M 152 24 L 176 24 L 176 48" fill="none" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />
+          <path d="M 24 172 L 24 196 L 48 196" fill="none" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />
+          <path d="M 152 196 L 176 196 L 176 172" fill="none" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />`;
+      } else if (mode === 'Sides') {
+        patternSvg = `
+          <line x1="24" y1="28" x2="24" y2="192" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />
+          <line x1="176" y1="28" x2="176" y2="192" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />`;
+      } else {
+        // Rim (default)
+        patternSvg = `<rect id="beatRim" x="24" y="24" width="152" height="172" rx="6" fill="none" stroke="url(#glowGrad)" stroke-width="3" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />`;
+      }
+
+      stage.innerHTML = `
+        <svg width="100%" height="100%" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFB067" />
+              <stop offset="50%" stop-color="#FF5F8F" />
+              <stop offset="100%" stop-color="#9A6BFF" />
+            </linearGradient>
+            <filter id="rimGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+          <rect x="8" y="8" width="184" height="204" rx="14" fill="#111113" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+          <rect x="16" y="16" width="168" height="188" rx="10" fill="#0b0b10" />
+          ${patternSvg}
+        </svg>
+        <style>
+          @keyframes beatPulse { 0%,100%{opacity:0.85;stroke-width:3;} 50%{opacity:1;stroke-width:5;} }
+        </style>`;
     };
+
     pills.forEach((p) => {
       p.addEventListener('click', () => {
         const m = p.dataset.beatglowMode;
-        modeIndex = modes.indexOf(m);
-        if (modeIndex < 0) modeIndex = 0;
-        apply(modes[modeIndex]);
+        if (m) renderPattern(m);
       });
     });
-    apply(modes[0]);
+    renderPattern('Rim');
   }
 
   /* ---------- Clock: font toggle ---------- */
   _wireClock() {
     const card = document.getElementById('card-clock');
     if (!card) return;
-    const clockFace = card.querySelector('[data-clock-face]');
     const pills = card.querySelectorAll('[data-clock-font]');
-    const fonts = ['Modern', 'Serif', 'Mono'];
-    let fontIndex = 0;
-    const apply = (f) => {
-      if (!clockFace) return;
-      clockFace.removeAttribute('class');
-      clockFace.classList.add('clock-face', `font-${f.toLowerCase()}`);
-      pills.forEach((p) => p.setAttribute('aria-pressed', p.dataset.clockFont === f));
+
+    const apply = (font) => {
+      pills.forEach((p) => p.setAttribute('aria-pressed', p.dataset.clockFont === font));
+      const clockTime = document.getElementById('clockTime');
+      const clockDate = document.getElementById('clockDate');
+      if (!clockTime) return;
+
+      if (font === 'Serif') {
+        clockTime.style.fontFamily = "'Instrument Serif', Georgia, 'Times New Roman', serif";
+        clockTime.style.fontStyle = 'italic';
+        clockTime.style.letterSpacing = '0.04em';
+        clockTime.setAttribute('font-size', '38');
+        if (clockDate) clockDate.style.fontFamily = "Georgia, serif";
+      } else if (font === 'Mono') {
+        clockTime.style.fontFamily = "'SF Mono', Consolas, 'Cascadia Code', monospace";
+        clockTime.style.fontStyle = 'normal';
+        clockTime.style.letterSpacing = '0.08em';
+        clockTime.setAttribute('font-size', '32');
+        if (clockDate) clockDate.style.fontFamily = "monospace";
+      } else {
+        // Modern
+        clockTime.style.fontFamily = "system-ui, -apple-system, sans-serif";
+        clockTime.style.fontStyle = 'normal';
+        clockTime.style.letterSpacing = '0.02em';
+        clockTime.setAttribute('font-size', '34');
+        if (clockDate) clockDate.style.fontFamily = "var(--font-sans)";
+      }
     };
+
     pills.forEach((p) => {
       p.addEventListener('click', () => {
         const f = p.dataset.clockFont;
-        fontIndex = fonts.indexOf(f);
-        if (fontIndex < 0) fontIndex = 0;
-        apply(fonts[fontIndex]);
+        if (f) apply(f);
       });
     });
-    apply(fonts[0]);
+    apply('Modern');
   }
 
   /* ---------- Desktop: Turntable / Sleeve / Aura tabs ---------- */
@@ -101,18 +157,19 @@ export class BentoDemos {
         stage.innerHTML = `
           <svg width="100%" height="100%" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice">
             <rect width="300" height="220" fill="#ffffff" />
-            <!-- Album jacket -->
-            <rect x="40" y="40" width="130" height="130" rx="8" fill="#141418" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
-            <rect x="52" y="52" width="106" height="106" rx="4" fill="linear-gradient(135deg, #FFB067, #9A6BFF)" opacity="0.3"/>
-            <text x="105" y="110" fill="#F5F5F7" font-family="var(--font-sans)" font-size="13" font-weight="600" text-anchor="middle">Low Sun</text>
-            <!-- Sliding vinyl disc -->
-            <g transform="translate(180, 105)">
-              <circle cx="0" cy="0" r="55" fill="#111113" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
-              <circle cx="0" cy="0" r="45" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-              <circle cx="0" cy="0" r="35" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-              <circle cx="0" cy="0" r="20" fill="#FF5F8F"/>
+            <!-- Sliding vinyl disc (drawn behind jacket right-edge) -->
+            <g transform="translate(195, 105)">
+              <circle cx="0" cy="0" r="54" fill="#111113" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+              <circle cx="0" cy="0" r="44" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <circle cx="0" cy="0" r="34" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+              <circle cx="0" cy="0" r="18" fill="#FF5F8F"/>
               <circle cx="0" cy="0" r="4" fill="#111113"/>
             </g>
+            <!-- Album jacket (drawn on top of the sliding disc, so 'Low Sun' is never clipped) -->
+            <rect x="24" y="40" width="130" height="130" rx="8" fill="#141418" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+            <rect x="36" y="52" width="106" height="106" rx="4" fill="linear-gradient(135deg, #FFB067, #9A6BFF)" opacity="0.3"/>
+            <circle cx="89" cy="105" r="28" fill="#FFB067" opacity="0.4"/>
+            <text x="89" y="110" fill="#F5F5F7" font-family="var(--font-sans)" font-size="14" font-weight="700" text-anchor="middle">Low Sun</text>
             <text x="20" y="198" fill="#5a5a60" font-family="var(--font-sans)" font-size="12">Sleeve: vinyl slides smoothly from cover</text>
           </svg>`;
       } else if (scene === 'aura') {
@@ -252,9 +309,9 @@ export class BentoDemos {
     const stage = card.querySelector('.glasslab-stage');
     const pills = card.querySelectorAll('.bento-controls .bento-pill');
     const themes = {
-      'dark aurora': { bg: '#0b0b10', orb1: '#FFB067', orb2: '#9A6BFF', glassBg: 'rgba(255,255,255,0.18)', label: 'Dark Aurora' },
-      'light studio': { bg: '#f5f5f7', orb1: '#38BDF8', orb2: '#818CF8', glassBg: 'rgba(255,255,255,0.45)', label: 'Light Studio' },
-      'neon': { bg: '#040714', orb1: '#06B6D4', orb2: '#EC4899', glassBg: 'rgba(6,182,212,0.15)', label: 'Neon' },
+      'dark aurora': { bg: '#0b0b10', orb1: '#FFB067', orb2: '#9A6BFF', glassBg: 'rgba(255,255,255,0.18)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.7)', label: 'Dark Aurora' },
+      'light studio': { bg: '#f5f5f7', orb1: '#38BDF8', orb2: '#818CF8', glassBg: 'rgba(255,255,255,0.65)', textColor: '#111113', subColor: '#5a5a60', label: 'Light Studio' },
+      'neon': { bg: '#040714', orb1: '#06B6D4', orb2: '#EC4899', glassBg: 'rgba(6,182,212,0.15)', textColor: '#ffffff', subColor: 'rgba(255,255,255,0.7)', label: 'Neon' },
     };
 
     const apply = (themeKey) => {
@@ -267,8 +324,8 @@ export class BentoDemos {
           <circle cx="60" cy="60" r="45" fill="${t.orb1}" opacity="0.45" filter="drop-shadow(0 0 20px ${t.orb1})"/>
           <circle cx="160" cy="160" r="45" fill="${t.orb2}" opacity="0.45" filter="drop-shadow(0 0 20px ${t.orb2})"/>
           <rect x="45" y="75" width="130" height="80" rx="14" fill="${t.glassBg}" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" style="backdrop-filter:blur(12px);"/>
-          <text x="110" y="112" fill="#ffffff" font-family="var(--font-sans)" font-size="13" font-weight="600" text-anchor="middle">Glass Lab</text>
-          <text x="110" y="130" fill="rgba(255,255,255,0.7)" font-family="var(--font-sans)" font-size="10" text-anchor="middle">${t.label}</text>
+          <text x="110" y="112" fill="${t.textColor}" font-family="var(--font-sans)" font-size="13" font-weight="600" text-anchor="middle">Glass Lab</text>
+          <text x="110" y="130" fill="${t.subColor}" font-family="var(--font-sans)" font-size="10" text-anchor="middle">${t.label}</text>
         </svg>`;
     };
 

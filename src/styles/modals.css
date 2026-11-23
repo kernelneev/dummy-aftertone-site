@@ -51,8 +51,10 @@
   border-bottom: 1px solid var(--border-subtle);
 }
 .modal-header .ringed-disc {
-  width: 24px;
-  height: 24px;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   border: 2px solid var(--ink-primary);
   position: relative;
@@ -60,7 +62,7 @@
 .modal-header .ringed-disc::after {
   content: "";
   position: absolute;
-  inset: 3px;
+  inset: 5px;
   border: 1px solid rgba(17, 17, 19, 0.3);
   border-radius: 50%;
 }
@@ -109,16 +111,22 @@
 .checklist li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: var(--text-sm);
   color: var(--ink-secondary);
 }
 .checklist li::before {
-  content: "";
-  width: 14px;
-  height: 14px;
-  border: 1.5px solid var(--border-default);
-  border-radius: 4px;
+  display: none !important;
+}
+.check-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-primary, #111113);
+  color: #ffffff;
   flex-shrink: 0;
 }
 

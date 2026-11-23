@@ -9,11 +9,9 @@ if (typeof window.__dismissPreloader === 'function') {
     if (preloader && !preloader.__dismissed) {
       preloader.__dismissed = true;
       preloader.classList.add('dismissed');
-      preloader.style.opacity = '0';
+      preloader.style.display = 'none';
       preloader.style.pointerEvents = 'none';
-      setTimeout(() => {
-        if (preloader.parentNode) preloader.remove();
-      }, 450);
+      if (preloader.parentNode) preloader.remove();
     }
   };
   setTimeout(window.__dismissPreloader, 1200);
@@ -56,6 +54,13 @@ try {
   mountGlass();
 } catch (e) {
   console.warn('[main] mountGlass init:', e);
+}
+try {
+  if (typeof window.michaelMount === 'function') {
+    window.michaelMount();
+  }
+} catch (e) {
+  console.warn('[main] michaelMount init:', e);
 }
 
 // Sky Chapter HUD wiring

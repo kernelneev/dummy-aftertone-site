@@ -101,18 +101,18 @@ header.navbar .menu {
   font-weight: 500;
   letter-spacing: var(--tracking-tight, -0.035em);
   border-radius: var(--radius-pill, 9999px);
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 2px 10px rgba(17, 17, 19, 0.06);
-  color: var(--ink-secondary, #5a5a60);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 18px rgba(17, 17, 19, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #111113;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 header.navbar .menu:hover {
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--ink-primary, #111113);
+  background: rgba(255, 255, 255, 0.92);
+  color: #111113;
 }
 header.navbar .brand {
   display: inline-flex;
@@ -132,10 +132,12 @@ header.navbar .brand {
   gap: 0.625rem;
   padding: 0.375rem 0.875rem;
   border-radius: var(--radius-pill, 9999px);
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 2px 12px rgba(17, 17, 19, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 18px rgba(17, 17, 19, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: #111113;
 }
 .ringed-disc {
   width: 26px;
@@ -227,15 +229,40 @@ div.sky-viewport {
 }
 
 .sky-hero-headline {
-  font-size: clamp(2.5rem, 5.8vw, 4.25rem);
-  font-weight: 700;
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
   line-height: 1.08;
-  letter-spacing: -0.038em;
-  color: #111113;
+  letter-spacing: -0.035em;
+  color: #ffffff;
   margin: 0 0 18px;
-  display: flex;
-  flex-direction: column;
-  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.9), 0 0 4px rgba(255, 255, 255, 0.8);
+  display: block;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.28), 0 1px 4px rgba(0, 0, 0, 0.32);
+}
+
+.sky-hero-headline .headline-serif {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.sky-hero-headline .headline-bold {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.04em;
+}
+
+.hero-download {
+  background: #ffffff !important;
+  color: #111113 !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+}
+
+.hero-download:hover {
+  background: #f4f4f2 !important;
+  transform: translateY(-1px);
 }
 
 .sky-hero-accent {
@@ -338,11 +365,11 @@ div.sky-viewport {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 4px 16px rgba(17, 17, 19, 0.08);
+  box-shadow: 0 4px 18px rgba(17, 17, 19, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   color: #111113;
   font-size: 16px;
   display: flex;
@@ -353,7 +380,7 @@ div.sky-viewport {
 }
 
 .sky-hud-nav:hover {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
   transform: scale(1.05);
 }
 
@@ -372,11 +399,11 @@ div.sky-viewport {
   letter-spacing: -0.02em;
   color: #111113;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 4px 20px rgba(17, 17, 19, 0.08);
+  box-shadow: 0 4px 18px rgba(17, 17, 19, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   white-space: nowrap;
 }
 

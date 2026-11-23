@@ -42,7 +42,8 @@
   .bento-card.span-6,
   .bento-card.span-7,
   .bento-card.span-8,
-  .bento-card.span-12 {
+  .bento-card.span-12,
+  .michael-slot {
     grid-column: span 1 !important;
   }
   .features-grid {
