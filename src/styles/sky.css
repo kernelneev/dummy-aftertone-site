@@ -238,18 +238,18 @@ div.sky-viewport {
   text-shadow: 0 4px 28px rgba(0, 0, 0, 0.28), 0 1px 4px rgba(0, 0, 0, 0.32);
 }
 
+.sky-hero-headline .headline-sans {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.035em;
+}
+
 .sky-hero-headline .headline-serif {
   font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   font-style: italic;
   font-weight: 400;
   color: #ffffff;
-}
-
-.sky-hero-headline .headline-bold {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.04em;
 }
 
 .hero-download {
@@ -273,19 +273,19 @@ div.sky-viewport {
 
 .sky-hero-subtitle {
   font-size: clamp(0.9375rem, 1.8vw, 1.125rem);
-  color: #111113;
-  font-weight: 500;
+  color: #ffffff;
+  font-weight: 400;
   max-width: 640px;
   line-height: 1.5;
   letter-spacing: -0.015em;
   margin: 0 0 24px;
-  padding: 8px 20px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 4px 18px rgba(17, 17, 19, 0.06);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 
 .sky-hero-ctas {
@@ -299,17 +299,18 @@ div.sky-viewport {
 
 .sky-hero-footnote {
   font-size: 0.8125rem;
-  color: #2a2a30;
+  color: rgba(255, 255, 255, 0.85);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
   margin: 0;
-  padding: 4px 14px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
 }
 
 /* Scroll prompt at bottom of hero */
@@ -322,7 +323,8 @@ div.sky-viewport {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(17, 17, 19, 0.55);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
   pointer-events: none;
 }
 

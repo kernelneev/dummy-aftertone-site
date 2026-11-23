@@ -6,12 +6,12 @@ import LiquidGlass from './LiquidGlass.jsx';
 
 // True Zero-Blur Rainbow-Edge Crystal Glass preset
 const CLEAR_PRESET = {
-  blurAmount: 0,
-  displacementScale: 140,
-  aberrationIntensity: 7,
-  saturation: 200,
-  elasticity: 0.22,
-  cornerRadius: 999,
+  blurAmount: 0.04,
+  displacementScale: 38,
+  aberrationIntensity: 1.5,
+  saturation: 155,
+  elasticity: 0.12,
+  cornerRadius: 9999,
 };
 
 const GlassButton = forwardRef(
@@ -25,6 +25,7 @@ const GlassButton = forwardRef(
       className = '',
       style = {},
       padding = '0.625rem 1.5rem',
+      fontSize = 'var(--text-sm, 0.875rem)',
       innerHTML,
       asTag,
       ...rest
@@ -83,7 +84,7 @@ const GlassButton = forwardRef(
             boxShadow: 'none',
             color: colorStyle,
             fontWeight: 500,
-            fontSize: 'var(--text-sm, 0.875rem)',
+            fontSize,
             letterSpacing: 'var(--tracking-tight, -0.035em)',
             whiteSpace: 'nowrap',
             padding,

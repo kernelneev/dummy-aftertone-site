@@ -52,8 +52,7 @@ export class BentoDemos {
       let patternSvg = '';
       if (mode === 'Edges') {
         patternSvg = `
-          <line x1="28" y1="24" x2="172" y2="24" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />
-          <line x1="28" y1="196" x2="172" y2="196" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />`;
+          <rect x="24" y="24" width="152" height="172" rx="6" fill="none" stroke="url(#glowGrad)" stroke-width="4.5" stroke-dasharray="70 24" stroke-linecap="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />`;
       } else if (mode === 'Corners') {
         patternSvg = `
           <path d="M 24 48 L 24 24 L 48 24" fill="none" stroke="url(#glowGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rimGlow)" style="animation: beatPulse 2.5s ease-in-out infinite;" />
@@ -278,21 +277,9 @@ export class BentoDemos {
             <div style="font-size:12px;color:rgba(255,255,255,0.3);filter:blur(2px);">Fields of gold stretch far</div>
           </div>`;
       } else {
-        // Lines
+        // Lines (default)
         stage.innerHTML = `
-          <svg width="100%" height="100%" viewBox="0 0 260 220" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="lyricsGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#0b0b10" />
-                <stop offset="100%" stop-color="#111113" />
-              </linearGradient>
-            </defs>
-            <rect x="0" y="0" width="260" height="220" fill="url(#lyricsGrad2)" />
-            <text x="20" y="56" fill="#ffffff" font-family="var(--font-sans)" font-size="13" font-weight="600">Synced via LRCLIB</text>
-            <text x="20" y="96" fill="#ffffff" font-family="var(--font-mono)" font-size="15" style="filter:drop-shadow(0 0 6px #FF5F8F);">Low Sun</text>
-            <text x="100" y="96" fill="rgba(255,255,255,0.3)" font-family="var(--font-mono)" font-size="15">— Fields of gold</text>
-            <text x="20" y="128" fill="#5a5a60" font-family="var(--font-sans)" font-size="11">Lines · Big Words · Lens · Stars · Terminal</text>
-          </svg>`;
+          <video src="/assets/media/Aftertone-Lyrics.mp4" autoplay loop muted playsinline data-bento-video class="lyrics-media-video" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block;"></video>`;
       }
     };
 
@@ -365,7 +352,7 @@ export class BentoDemos {
       hello.addEventListener('click', () => {
         helloOn = !helloOn;
         hello.setAttribute('data-active', helloOn);
-        hello.textContent = helloOn ? 'Hello, Neev' : 'Hello — off';
+        hello.textContent = helloOn ? 'Windows Hello · Ready' : 'Windows Hello · Off';
       });
     }
   }

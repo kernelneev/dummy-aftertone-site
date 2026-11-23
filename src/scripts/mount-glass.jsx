@@ -22,6 +22,10 @@ export function mountGlass() {
         ? 'a'
         : 'button';
 
+    const inNavbar = !!el.closest('header.navbar');
+    const padding = inNavbar ? '0.375rem 0.875rem' : (el.getAttribute('data-padding') || undefined);
+    const fontSize = inNavbar ? 'var(--text-xs, 0.75rem)' : undefined;
+
     // Clear the host element so React can take over the DOM cleanly
     el.innerHTML = '';
 
@@ -33,6 +37,8 @@ export function mountGlass() {
         variant={variant}
         overLight={overLight}
         elasticity={elasticity}
+        padding={padding}
+        fontSize={fontSize}
         data-open-purchase={
           el.hasAttribute('data-open-purchase') ? '' : undefined
         }

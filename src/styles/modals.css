@@ -88,11 +88,11 @@
 
 .price-line {
   font-variant-numeric: tabular-nums;
-  font-family: var(--font-mono);
-  font-size: 30px;
+  font-family: var(--font-sans);
+  font-size: 32px;
   font-weight: 700;
   color: var(--ink-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 .price-note {
   font-size: var(--text-xs);

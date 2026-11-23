@@ -7,5 +7,5 @@ export const DOWNLOAD_URL = "/download.html";
 export const SHOW_PURCHASE = true;
 
 // Hero frame lock (Phase 2)
-export const HERO_FRAME_COUNT = 358;
+export const HERO_FRAME_COUNT = 240;
 export const HERO_VIDEO_BLEND = "normal";

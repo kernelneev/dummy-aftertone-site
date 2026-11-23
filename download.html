@@ -25,9 +25,27 @@
     <div id="preloader">
       <div class="preloader-pill">
         <div class="vinyl"></div>
-        <span>Loading the sky</span>
+        <span>Loading Aftertone</span>
       </div>
     </div>
+    <script>
+      (function() {
+        window.__dismissPreloader = function() {
+          var p = document.getElementById('preloader');
+          if (p && !p.__dismissed) {
+            p.__dismissed = true;
+            p.classList.add('dismissed');
+            p.style.display = 'none';
+            p.style.pointerEvents = 'none';
+            p.style.visibility = 'hidden';
+            if (p.parentNode) {
+              p.parentNode.removeChild(p);
+            }
+          }
+        };
+        setTimeout(window.__dismissPreloader, 300);
+      })();
+    </script>
 
     <!-- Fixed header -->
     <header class="navbar">

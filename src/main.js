@@ -32,6 +32,7 @@ import { WINDOWS } from './scripts/windows-data.js';
 import './scripts/michael-widget.js';
 import './scripts/accordion.js';
 import './scripts/modals.js';
+import './scripts/intersection-observer.js';
 
 let scene, scrub, bento;
 try {

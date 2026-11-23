@@ -292,12 +292,12 @@ function GlassFilter({
 export const LiquidGlass = forwardRef(function LiquidGlass(
   {
     children,
-    displacementScale = 140,
-    blurAmount = 0,
-    saturation = 200,
-    aberrationIntensity = 7,
-    elasticity = 0.22,
-    cornerRadius = 999,
+    displacementScale = 38,
+    blurAmount = 0.04,
+    saturation = 155,
+    aberrationIntensity = 1.5,
+    elasticity = 0.12,
+    cornerRadius = 9999,
     mouseContainer = null,
     className = '',
     padding = '0.625rem 1.5rem',
@@ -406,11 +406,8 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
     return `translate(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px)`;
   }, [elasticity, globalMousePos]);
 
-  // TRUE Zero-Blur Backdrop: When blurAmount is 0, blur is strictly 0px!
-  const backdropFilterValue =
-    blurAmount > 0
-      ? `blur(${Math.max(1, blurAmount * 16)}px) saturate(${saturation}%)`
-      : `blur(0px) saturate(${saturation}%)`;
+  // Clean native specular glass backdrop
+  const backdropFilterValue = 'blur(18px) saturate(180%)';
 
   const elasticTransform = calculateElasticTransform();
   const activeTransform = isActive && onClick ? 'scale(0.97)' : '';
@@ -433,7 +430,9 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        borderRadius: `${cornerRadius}px`,
+        borderRadius: '9999px',
+        overflow: 'hidden',
+        isolation: 'isolate',
         transform: combinedTransform || 'none',
         transition: 'transform 0.15s ease-out',
         ...style,
@@ -455,20 +454,21 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
         aberrationIntensity={aberrationIntensity}
       />
 
-      {/* Layer 1: The Refractive Warp (Chromium SVG displacement or Firefox fallback) */}
+      {/* Layer 1: The Refractive Warp (Clean native specular glass with backdrop-filter) */}
       <span
         className="glass__warp"
         style={{
           position: 'absolute',
           inset: 0,
-          borderRadius: `${cornerRadius}px`,
+          borderRadius: '9999px',
+          overflow: 'hidden',
           pointerEvents: 'none',
           backgroundColor: overLight
             ? 'rgba(17, 17, 19, 0.52)'
             : 'rgba(255, 255, 255, 0.72)',
           backdropFilter: backdropFilterValue,
           WebkitBackdropFilter: backdropFilterValue,
-          filter: isFirefox ? 'none' : `url(#${filterId})`,
+          filter: 'none',
           zIndex: 0,
         }}
       />
@@ -479,14 +479,12 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
         style={{
           position: 'absolute',
           inset: 0,
-          borderRadius: `${cornerRadius}px`,
+          borderRadius: '9999px',
           pointerEvents: 'none',
           boxShadow: `
-            inset 0 1.5px 0.5px rgba(255, 255, 255, 0.92),
-            inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.28),
-            inset 1.5px 0 2px rgba(255, 255, 255, 0.35),
-            inset -1.5px 0 2px rgba(255, 255, 255, 0.35),
-            0 4px 16px rgba(17, 17, 19, 0.08)
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+            0 8px 24px rgba(17, 17, 19, 0.08)
           `,
           border: overLight
             ? '1px solid rgba(255, 255, 255, 0.35)'
@@ -501,7 +499,7 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
         style={{
           position: 'absolute',
           inset: 0,
-          borderRadius: `${cornerRadius}px`,
+          borderRadius: '9999px',
           pointerEvents: 'none',
           background: `radial-gradient(
             circle 100px at calc(50% + ${mouseOffset.x * 0.8}%) calc(50% + ${
@@ -518,26 +516,7 @@ export const LiquidGlass = forwardRef(function LiquidGlass(
         }}
       />
 
-      {/* Layer 4: Spectral Chromatic Edge Dispersion Ring */}
-      <span
-        className="glass__prismatic-rim"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          borderRadius: `${cornerRadius}px`,
-          pointerEvents: 'none',
-          boxShadow: `
-            inset 2px 0 3px rgba(255, 80, 120, 0.22),
-            inset -2px 0 3px rgba(80, 160, 255, 0.22),
-            inset 0 2px 3px rgba(255, 220, 100, 0.15)
-          `,
-          mixBlendMode: 'screen',
-          opacity: 0.85,
-          zIndex: 3,
-        }}
-      />
-
-      {/* Layer 5: Inner Children (Buttons, Text, Links) */}
+      {/* Layer 4: Inner Children (Buttons, Text, Links) */}
       <div
         className="glass__content"
         style={{
