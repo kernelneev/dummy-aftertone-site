@@ -1,0 +1,76 @@
+/* Aftertone v2.7.0 design tokens — needlemac.com-alike aesthetic, British spelling */
+
+:root {
+  /* Surfaces */
+  --bg-page: #f7f7f5;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #efefec;
+  --bg-surface-dark: #111113;
+  --bg-sky-top: #7baad8;
+  --bg-sky-mid: #b9d5ee;
+  --bg-sky-bottom: #eef2f6;
+
+  /* Ink */
+  --ink-primary: #111113;
+  --ink-secondary: #5a5a60;
+  --ink-tertiary: #8e8e93;
+  --ink-inverse: #ffffff;
+  --ink-inverse-muted: rgba(255, 255, 255, 0.72);
+
+  /* Borders */
+  --border-subtle: rgba(17, 17, 19, 0.08);
+  --border-default: rgba(17, 17, 19, 0.14);
+  --border-strong: rgba(17, 17, 19, 0.24);
+
+  /* Liquid Glass */
+  --glass-light-bg: rgba(255, 255, 255, 0.58);
+  --glass-light-border: rgba(255, 255, 255, 0.65);
+  --glass-light-shadow: 0 12px 40px rgba(17, 17, 19, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --glass-dark-bg: rgba(20, 20, 24, 0.64);
+  --glass-dark-border: rgba(255, 255, 255, 0.16);
+  --glass-dark-shadow: 0 20px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  /* Accents */
+  --accent-primary: #111113;
+  --accent-primary-hover: #28282c;
+  --accent-blue: #0071e3;
+  --accent-beat-glow: linear-gradient(90deg, #FFB067, #FF5F8F, #9A6BFF);
+  --status-success: #22c55e;
+
+  /* Type */
+  --font-sans: "SF Pro Display", "SF Pro Text", Inter, "Segoe UI", -apple-system,
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+  --text-hero: clamp(2.5rem, 6vw + 1rem, 4.5rem);
+  --text-h1: clamp(2rem, 5vw + 1rem, 3.25rem);
+  --text-h2: clamp(1.5rem, 4vw + 0.75rem, 2.25rem);
+  --text-h3: clamp(1.25rem, 3vw + 0.5rem, 1.75rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --tracking-tight: -0.035em;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 32px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-soft: 0 12px 40px rgba(17, 17, 19, 0.08);
+  --shadow-strong: 0 20px 60px rgba(0, 0, 0, 0.35);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Containers */
+  --container-max: 1180px;
+  --container-narrow: 780px;
+}

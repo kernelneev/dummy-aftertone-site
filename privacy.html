@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Aftertone privacy. Your music stays on your PC. No account, no Spotify login, no tracking. Local GSMTC media sessions and WASAPI loopback audio." />
+    <meta property="og:title" content="Privacy — Aftertone" />
+    <meta property="og:description" content="Aftertone privacy. Your music stays on your PC. No account, no Spotify login, no tracking. Local GSMTC media sessions and WASAPI loopback audio." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Privacy — Aftertone</title>
+    <script>
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    </script>
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/sky.css" />
+    <link rel="stylesheet" href="./src/styles/sections.css" />
+    <link rel="stylesheet" href="./src/styles/responsive.css" />
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div id="preloader">
+      <div class="preloader-pill">
+        <div class="vinyl"></div>
+        <span>Loading the sky</span>
+      </div>
+    </div>
+
+    <!-- Fixed header -->
+    <header class="navbar">
+      <div class="nav-left">
+        <a class="brand" href="/">
+          <div class="brand-pill">
+            <div class="ringed-disc"></div>
+            <span>Aftertone</span>
+            <span class="version-pill">v2.7.0</span>
+          </div>
+        </a>
+        <span class="back-text">&larr; Back to home</span>
+      </div>
+    </header>
+
+    <main class="container privacy-page" style="padding-top: 120px; padding-bottom: 120px; max-width: 680px;">
+      <h1 class="download-hed">Privacy.</h1>
+      <p class="download-sub" style="margin-bottom:32px;">Your music stays on your PC.</p>
+
+      <section class="privacy-section" style="margin-bottom:40px;">
+        <h2 class="download-hed" style="font-size:var(--text-h2); margin-bottom:14px;">What leaves your PC (and why)</h2>
+        <ul class="privacy-list" style="list-style:none; padding:0; margin:0; color:var(--ink-secondary); line-height:1.7; font-size:var(--text-sm);">
+          <li style="margin-bottom:14px;">
+            <span style="font-weight:600; color:var(--ink-primary);">Synced lyrics.</strong> Aftertone queries LRCLIB to match and display lyrics for the track playing in your local Windows media session. Only the track metadata (artist &amp; title) is sent; no account or personal data is transmitted.
+          </li>
+          <li style="margin-bottom:14px;">
+            <span style="font-weight:600; color:var(--ink-primary);">Weather forecast.</span> If you enter a city in the Floating Island, Aftertone requests a 6-hour forecast from Open-Meteo for that city name only. No location data is collected or stored.
+          </li>
+          <li style="margin-bottom:14px;">
+            <span style="font-weight:600; color:var(--ink-primary);">Release check.</span> Optionally, Aftertone checks GitHub for a newer portable .exe release so you can stay up to date. No identifying information is sent.
+          </li>
+        </ul>
+      </section>
+
+      <section class="privacy-section">
+        <h2 class="download-hed" style="font-size:var(--text-h2); margin-bottom:14px;">What stays on your PC</h2>
+        <ul class="privacy-list" style="list-style:none; padding:0; margin:0; color:var(--ink-secondary); line-height:1.7; font-size:var(--text-sm);">
+          <li style="margin-bottom:14px;">
+            <span style="font-weight:600; color:var(--ink-primary);">Spotify &amp; Apple Music sessions.</span> Read directly through Windows GSMTC (local media sessions) &mdash; zero OAuth, zero API keys, no login ever.
+          </li>
+          <li style="margin-bottom:14px;">
+            <span style="font-weight:600; color:var(--ink-primary);">Beat Glow audio.</span> Screen-perimeter glow reacts to output audio via WASAPI loopback, analysed entirely in memory &mdash; nothing is recorded or uploaded.
+          </li>
+          <li style="margin-bottom:14px;">
+            <span style="font-weight:600; color:var(--ink-primary);">Windows Hello.</span> Biometric enrolment is owned strictly by Windows; Aftertone never sees, stores, or transmits face data or passwords.
+          </li>
+          <li style="margin-bottom:14px;">
+            <span style="font-weight:600; color:var(--ink-primary);">Listening Diary.</span> The latest 300 tracks and your favourites are stored locally as <code style="font-family:var(--font-mono); font-size:0.85em;">diary.json</code> on your machine.
+          </li>
+          <li style="margin-bottom:14px;">
+            <span style="font-weight:600; color:var(--ink-primary);">Scratchpad &amp; settings.</span> Kept locally &mdash; nothing syncs to a server because there is no server.
+          </li>
+        </ul>
+      </section>
+
+      <p style="font-size:var(--text-xs); color:var(--ink-tertiary); margin-top:40px;">Aftertone v2.7.0 &middot; Windows 10 or 11 (64-bit) &middot; Portable .exe</p>
+    </main>
+
+    <script type="module" src="./src/scripts/intersection-observer.js"></script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

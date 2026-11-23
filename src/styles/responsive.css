@@ -1,0 +1,160 @@
+/* Aftertone v2.7.0 — Responsive + reduced-motion guardrails */
+
+/* ---------- Mobile side gutters ---------- */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: clip !important;
+  }
+  body {
+    padding: 0;
+  }
+  /* Container gutters tighten to 20px */
+  .container {
+    padding: 0 20px !important;
+  }
+
+  /* ---------- Navbar: hide center jump pill on mobile ---------- */
+  header.navbar .nav-jump {
+    display: none !important;
+  }
+  /* Keep brand + actions visible; actions stack if needed */
+  header.navbar .nav-actions {
+    gap: 8px;
+  }
+  header.navbar .btn-download,
+  header.navbar .btn-buy {
+    padding: 0.5rem 0.9rem;
+    font-size: var(--text-xs);
+  }
+
+  /* ---------- Stack multi-col grids to 1 column ---------- */
+  .good-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .bento-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .bento-card.span-2,
+  .bento-card.span-4,
+  .bento-card.span-5,
+  .bento-card.span-6,
+  .bento-card.span-7,
+  .bento-card.span-8,
+  .bento-card.span-12 {
+    grid-column: span 1 !important;
+  }
+  .features-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .privacy-pillars {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  .faq-7 .faq-wrap {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .faq-rail {
+    position: static !important;
+  }
+
+  /* ---------- Michael keycap stacks on mobile ---------- */
+  .michael-inner {
+    flex-direction: column !important;
+    gap: 24px !important;
+    padding: 20px !important;
+  }
+  .michael-copy {
+    flex: none !important;
+    width: auto !important;
+  }
+  .michael-stage {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+  }
+  .michael-keycap {
+    width: 80px !important;
+    height: 80px !important;
+  }
+
+  /* ---------- Modals on mobile ---------- */
+  .modal,
+  .handoff-modal {
+    width: min(440px, 92vw) !important;
+    margin: 0 12px !important;
+  }
+  .modal-body {
+    max-height: 55vh !important;
+  }
+
+  /* ---------- Editorial hero ---------- */
+  .editorial-hero-section {
+    padding: 64px 20px !important;
+  }
+  .cta-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .cta-row a,
+  .cta-row button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* ---------- Changelog rail ---------- */
+  .changelog-timeline {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+  .changelog-rail {
+    flex: none !important;
+    width: auto !important;
+    flex-direction: row !important;
+    gap: 16px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+}
+
+/* ---------- Tablet: 4-col -> 2x2 ---------- */
+@media (min-width: 769px) and (max-width: 900px) {
+  .good-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .bento-grid { grid-template-columns: repeat(6, 1fr) !important; }
+  .bento-card.span-2,
+  .bento-card.span-4,
+  .bento-card.span-5,
+  .bento-card.span-6,
+  .bento-card.span-7,
+  .bento-card.span-8,
+  .bento-card.span-12 { grid-column: span 6 !important; }
+}
+
+/* ---------- Reduced motion: freeze non-essential motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .vinyl::after,
+  .preloader-pill span {
+    animation: none !important;
+  }
+  #beatRim,
+  .pattern-rim::after,
+  .pattern-edges::after,
+  .pattern-corners::after,
+  .pattern-sides::after,
+  .bento-pill,
+  svg {
+    animation: none !important;
+    transition: none !important;
+  }
+  .michael-keycap {
+    animation: none !important;
+    transition: none !important;
+  }
+  .michael-keycap.depressed {
+    transform: perspective(120px) rotateX(12deg) translateY(4px);
+  }
+}

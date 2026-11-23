@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="at-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB067" />
+      <stop offset="50%" stop-color="#FF5F8F" />
+      <stop offset="100%" stop-color="#9A6BFF" />
+    </linearGradient>
+  </defs>
+  <!-- Ringed-disc mark: dark ink core, subtle rainbow accent ring -->
+  <circle cx="16" cy="16" r="13" fill="#111113" />
+  <circle cx="16" cy="16" r="13" fill="none" stroke="url(#at-ring)" stroke-width="1.6" stroke-dasharray="38 10" />
+  <circle cx="16" cy="16" r="10" fill="none" stroke="#111113" stroke-width="1" opacity="0.35" />
+  <circle cx="16" cy="16" r="2.6" fill="#ffffff" />
+</svg>
