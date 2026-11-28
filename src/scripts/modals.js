@@ -1,4 +1,5 @@
-// Aftertone v2.7.0 — Modals: Purchase modal + Mobile Handoff modal
+import { DOWNLOAD_URL, VERSION } from './site-config.js';
+
 (() => {
   // ---------- Shared: focus trap ----------
   const FOCUSABLE_SELECTOR =
@@ -146,7 +147,7 @@
       <div class="modal handoff-modal" role="dialog" aria-modal="true" aria-label="Aftertone is a Windows app">
         <div class="handoff-header">
           <h2 class="handoff-hed">Aftertone is a Windows app.</h2>
-          <p class="handoff-sub">It&rsquo;s a portable .exe for Windows 10 or 11 (64-bit). Choose how to continue:</p>
+          <p class="handoff-sub">Aftertone installs on Windows 10 or 11 (x64). Share the download page with your Windows PC.</p>
           <div class="handoff-actions">
             <button type="button" class="handoff-btn copy" id="handoff-copy">Copy link</button>
             <button type="button" class="handoff-btn mail" id="handoff-mail">Email it to me</button>
@@ -154,7 +155,7 @@
           </div>
         </div>
         <div class="handoff-divider"></div>
-        <p class="handoff-note">Nothing is installed until you run the .exe.</p>
+        <p class="handoff-note">Open the downloaded Setup file on your PC to install Aftertone.</p>
       </div>
     `;
     document.body.appendChild(backdrop);
@@ -162,9 +163,10 @@
     const copyBtn = backdrop.querySelector('#handoff-copy');
     const mailBtn = backdrop.querySelector('#handoff-mail');
     const purchaseBtn = backdrop.querySelector('#handoff-purchase');
+    const downloadPage = new URL(DOWNLOAD_URL, window.location.origin).href;
 
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('https://github.com/pj7coder/aftertone/releases/tag/v2.7.0');
+      navigator.clipboard.writeText(downloadPage);
       copyBtn.textContent = 'Copied &check;';
       copyBtn.classList.add('copied');
       setTimeout(() => {
@@ -173,8 +175,8 @@
       }, 2000);
     });
     mailBtn.addEventListener('click', () => {
-      window.location.href =
-        'mailto:?subject=Aftertone%20for%20Windows&body=Check%20out%20Aftertone%20v2.7.0%20%E2%80%A6%0A%0Ahttps%3A%2F%2Fgithub.com%2Fpj7coder%2Faftertone%2Freleases%2Ftag%2Fv2.7.0';
+      window.location.href = 'mailto:?subject=Aftertone%20for%20Windows&body=' +
+        encodeURIComponent('Download Aftertone ' + VERSION + '\n\n' + downloadPage);
     });
     purchaseBtn.addEventListener('click', (e) => {
       e.preventDefault();

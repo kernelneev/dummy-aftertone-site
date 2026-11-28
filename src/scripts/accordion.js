@@ -23,7 +23,7 @@
     },
     {
       q: 'How do I install it?',
-      a: 'Download the portable .exe for Windows 10/11 (x64), run it, and Aftertone floats at the top of your screen. No installer required.',
+      a: 'Download the Windows x64 installer and run Setup. Open Aftertone from Start to show the Island.',
     },
     {
       q: 'Where do the lyrics come from?',
@@ -35,11 +35,11 @@
     },
     {
       q: 'How do updates work?',
-      a: 'Every update is free. Replace the portable .exe with the newer version; your settings and diary are preserved.',
+      a: 'Every update is free. Run the newer installer to upgrade. Aftertone keeps your settings, imported sound packs, and Shelf entries.',
     },
     {
       q: 'How do I uninstall it?',
-      a: 'Aftertone is portable with no installer — simply delete the .exe and your listening diary folder if you no longer need it.',
+      a: 'Remove Aftertone from Installed apps in Windows Settings. Your Aftertone profile and original Shelf files stay on your PC.',
     },
   ];
 

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { WINDOWS } from './windows-data.js';
 import { Lightbox } from './lightbox.js';
+import { VERSION } from './site-config.js';
 
 const MEDIA_BASE = '/assets/media';
 
@@ -290,11 +291,11 @@ class SkyScene {
     ctx.font = '600 20px "SF Mono", ui-monospace, monospace';
     ctx.fillText(w.index, 62, 39);
 
-    // "Aftertone v2.7.0" right header badge
+    // Release version in the canvas header.
     ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
     ctx.font = '500 17px system-ui, sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText('Aftertone v2.7.0', cw - 36, 38);
+    ctx.fillText('Aftertone ' + VERSION, cw - 36, 38);
     ctx.textAlign = 'left';
 
     // Title
