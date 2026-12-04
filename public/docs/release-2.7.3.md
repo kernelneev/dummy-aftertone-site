@@ -43,8 +43,8 @@ Hindi and studio/live cases used the real provider through the exact installed l
 
 ## Distribution
 
-Public installer channel: Vercel Blob, linked by the temporary site at https://aftertone-vercel.vercel.app/download.html. Neither source nor site repository had GitHub Release assets. The optional local updater currently points at a directory with no signed release manifest; it is not an active published feed and was not populated with unrelated desktop files.
+The existing public download page remains https://aftertone-vercel.vercel.app/download.html. For 2.7.3 its installer is hosted as a GitHub Release asset in the existing public website repository. Direct Vercel Blob uploads stalled on the current connection; earlier Blob installers remain intact for rollback. No application source was made public. The optional local updater currently points at a directory with no signed release manifest; it is not an active published feed and was not populated with unrelated desktop files.
 
-Direct installer: https://njtavuztiosfch0j.public.blob.vercel-storage.com/v2.7.3/Aftertone-2.7.3-Windows-x64-Setup.exe?download=1
+Direct installer: https://github.com/kernelneev/dummy-aftertone-site/releases/download/v2.7.3/Aftertone-2.7.3-Windows-x64-Setup.exe
 
 Keep 2.7.2 and 2.7.1 assets and source tags for rollback. Restore the website to `19ae41e03f7deb815ee95253d36232cd901610ce` to serve 2.7.2 again, then verify its full download and checksum.
