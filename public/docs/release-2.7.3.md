@@ -1,0 +1,50 @@
+# Aftertone 2.7.3 — Spotify lyrics recovery
+
+Source/tag: `68d317ecabfbc8c507dc2d2ab82ceb19ec14bb84`, `v2.7.3`, branch `aftertone/word-zoom`, private repository https://github.com/kernelneev/aftertone-private-backup.
+
+Build command: `npm run installer`. The tested per-user installer is `release/installer/Aftertone-2.7.3-Windows-x64-Setup.exe`, 125,306,759 bytes, SHA-256 `454e55cdea77fa4a7d5373d1e97bfe13b30ab76ec1cb09f778d1b500e3effc1b`. Aftertone remains unsigned. The existing installer pipeline validates Microsoft's WebView2 bootstrapper signature.
+
+## Root cause and changes
+
+The public 2.7.2 installer detected Spotify and successfully fetched some tracks, but its exact-only lookup had no terminal status after a 404 and no recovery after a transient failure for the same track. The generic Clock Player message hid the difference. Title cleanup was not a ranked fallback, sources were restricted by app-name strings, and word-level Lyricsfile data was ignored. There was no shared result cache. The historical 2.7.1 lookup code was identical; a uniquely last-working release could not be established from that history.
+
+The replacement native service shares one request/cache across views, uses recording-aware exact/search matching, cancels obsolete work and guards response revisions. It consumes word-synced Lyricsfile safely, then LRC, then plain text. Confirmed misses, instrumentals and temporary errors have separate states; errors offer Retry lyrics. Request timeouts, retry caps, Retry-After and atomic cache storage are implemented. See [ownership and reproduction](lyrics-lookup.md).
+
+## Verified Windows build
+
+Windows 11 Home Single Language x64, build 26300, on the existing laptop and user account.
+
+- Installer upgrade: exit 0; installed app 2.7.3 and native helper 2.7.3.0. YamlDotNet DLL and license present in installed resources.
+- 21 focused lookup checks passed, including distinct miss/error states, bounded recovery, rate limiting across tracks, shared tasks, disk cache restart, cancellation, studio/live/remix matching, Unicode and featured artists, word-YAML parsing, and preserving plain text on a failed quality upgrade.
+- The native miss regression failed against installed 2.7.2, then passed against installed 2.7.3.
+- Actual Spotify playback already active at installed-app launch: Unforgettable, 941 ms reported cold lookup. Both Desktop Lyrics and Clock Player received identical content and timing metadata. Eight lyric styles used the same result. Pause, backward seek, normal Clock Player lyrics, retry UI, next-track transition and rapid skips passed. Subsequent track Honey See You returned synced lyrics.
+- Real provider requests through the installed helper: English Shape of You, Hindi Tum Hi Ho and Kesariya, studio Fix You, live Fix You (Live), and a nonexistent disposable title. Kesariya and studio Fix You returned word timing; the live recording remained a distinct line-synced result. Missing title settled unavailable with no stale lyrics.
+- Native suite: all lyric modes passed in Desktop and Clock Player; Compact/Standard/Large checks passed; renderer exceptions 0. Corrected the harness's lowercase assumption for Cyan Block and its missing renderer-open step before size checks.
+- Renderer regression runner passed main, stage, desktop, desktopRecord and edge. English/Hinglish symbol regression passed.
+
+## Lookup timings
+
+Real-provider metadata probe; milliseconds, wall time including the asynchronous result. These are samples, not a provider performance guarantee.
+
+| Recording | 2.7.2 cold | 2.7.3 installed cold | 2.7.3 cache |
+| --- | ---: | ---: | ---: |
+| Shape of You | 2,833 | 16,217 | 27 |
+| Tum Hi Ho | 1,351 | 399 | 27 |
+| Kesariya | 1,584 | 581 | 18 |
+| Fix You, studio | 1,743 | 591 | 31 |
+| Fix You, live | 1,373 | 567 | 21 |
+| Disposable missing title | stuck beyond 26,000 | 1,161 | 16 |
+
+The 2.7.2 implementation has no cache. Earlier same-session 2.7.3 samples were 1,123–3,760 ms cold and 10–15 ms cached. Intermittent network timeouts were observed during this pass: one resolved LRCLIB address timed out while the other responded. Both legacy .NET and WinHTTP probes could time out; curl also reproduced the failing address. A 16.2-second fallback sample above is retained rather than discarded. The app reports temporary failures and allows retry; internet/provider availability cannot be guaranteed.
+
+## Scope and remaining checks
+
+Hindi and studio/live cases used the real provider through the exact installed lookup with controlled metadata, not physical Spotify selection. Playback and navigation cases used an actual Spotify Windows media session. Missing/error/rate-limit cases also have disposable fixtures. Portrait/landscape and line-only Word Zoom use renderer fixtures. Clean-account installation, Windows 10, ARM64 and physical 150% scaling were not retested. Computer control was stopped with physical Esc; no signed-out browser click recording was made in this pass. Public anonymous download/hash verification is recorded below after deployment.
+
+## Distribution
+
+Public installer channel: Vercel Blob, linked by the temporary site at https://aftertone-vercel.vercel.app/download.html. Neither source nor site repository had GitHub Release assets. The optional local updater currently points at a directory with no signed release manifest; it is not an active published feed and was not populated with unrelated desktop files.
+
+Direct installer: https://njtavuztiosfch0j.public.blob.vercel-storage.com/v2.7.3/Aftertone-2.7.3-Windows-x64-Setup.exe?download=1
+
+Keep 2.7.2 and 2.7.1 assets and source tags for rollback. Restore the website to `19ae41e03f7deb815ee95253d36232cd901610ce` to serve 2.7.2 again, then verify its full download and checksum.
