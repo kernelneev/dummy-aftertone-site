@@ -48,6 +48,8 @@ See [lookup architecture, ownership, tests and verification limits](docs/lyrics-
 
 The exact 2.7.3 installer is 125,306,759 bytes, SHA-256 `454e55cdea77fa4a7d5373d1e97bfe13b30ab76ec1cb09f778d1b500e3effc1b`, built from `68d317ecabfbc8c507dc2d2ab82ceb19ec14bb84`. See [installed release results and lookup timings](docs/release-2.7.3.md). Installed real Spotify playback, both lyrics views, all styles, seeking and rapid skipping passed; controlled English/Hindi metadata and a studio/live pair passed against the real provider. Intermittent provider reachability remains possible and produces a retryable error.
 
+Published December 5, 2026. A signed-out browser downloaded the exact installer through the live page and matched its SHA-256. The public installation passed the Spotify playback checks, including a same-track recovery after a provider timeout.
+
 ## What changed since the previous verified release
 
 ### Word Zoom

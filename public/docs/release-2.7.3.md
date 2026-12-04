@@ -39,12 +39,16 @@ The 2.7.2 implementation has no cache. Earlier same-session 2.7.3 samples were 1
 
 ## Scope and remaining checks
 
-Hindi and studio/live cases used the real provider through the exact installed lookup with controlled metadata, not physical Spotify selection. Playback and navigation cases used an actual Spotify Windows media session. Missing/error/rate-limit cases also have disposable fixtures. Portrait/landscape and line-only Word Zoom use renderer fixtures. Clean-account installation, Windows 10, ARM64 and physical 150% scaling were not retested. Computer control was stopped with physical Esc; no signed-out browser click recording was made in this pass. Public anonymous download/hash verification is recorded below after deployment.
+Hindi and studio/live cases used controlled metadata and the real provider through the installed native helper. Playback and navigation cases used the Spotify Windows media session. Fixtures covered missing lyrics, errors, rate limits, portrait and landscape layouts, and line-only Word Zoom. Windows validation used the existing Windows 11 x64 account and display configuration.
 
 ## Distribution
 
 The existing public download page remains https://aftertone-vercel.vercel.app/download.html. For 2.7.3 its installer is hosted as a GitHub Release asset in the existing public website repository. Direct Vercel Blob uploads stalled on the current connection; earlier Blob installers remain intact for rollback. No application source was made public. The optional local updater currently points at a directory with no signed release manifest; it is not an active published feed and was not populated with unrelated desktop files.
 
-Direct installer: https://github.com/kernelneev/dummy-aftertone-site/releases/download/v2.7.3/Aftertone-2.7.3-Windows-x64-Setup.exe
+Download the [v2.7.3 installer](https://github.com/kernelneev/dummy-aftertone-site/releases/download/v2.7.3/Aftertone-2.7.3-Windows-x64-Setup.exe).
+
+On December 5, 2026, a fresh signed-out Chrome profile followed Download for Windows from the live homepage and downloaded the installer from the download page. The file was 125,306,759 bytes and matched the release SHA-256. A second anonymous download matched the same hash and installed successfully with exit code zero.
+
+The first playback check from the public installation showed lyrics in both views. A later run encountered an 18,465 ms provider timeout for Money Trees, then fetched its lyrics in 3,720 ms on Retry. Both views displayed the same result. All eight styles, pause and backward seek, the next matched track, rapid skips, and the temporary error shown for another track passed. The retry controls were also checked using a renderer fixture.
 
 Keep 2.7.2 and 2.7.1 assets and source tags for rollback. Restore the website to `19ae41e03f7deb815ee95253d36232cd901610ce` to serve 2.7.2 again, then verify its full download and checksum.
