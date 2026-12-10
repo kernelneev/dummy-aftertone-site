@@ -1,0 +1,27 @@
+name: Mirror verified Aftertone 2.7.4 installer
+on:
+  push:
+    branches: [release/upload-v2.7.4]
+    paths: [.github/workflows/mirror-aftertone-2.7.4.yml]
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      INSTALLER: Aftertone-2.7.4-Windows-x64-Setup.exe
+      EXPECTED_SHA256: cea09870c9197992935a10d0c2358543667d38abb83669b4098e45895507cd05
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download and verify the public installer
+        run: |
+          curl --fail --location --retry 2 --silent --show-error --output "$INSTALLER" "https://njtavuztiosfch0j.public.blob.vercel-storage.com/releases/v2.7.4/$INSTALLER"
+          test "$(wc -c < "$INSTALLER")" -eq 126227217
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$INSTALLER" | sha256sum --check
+      - name: Upload the verified installer to the existing draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view v2.7.4 --json isDraft --jq .isDraft)" = true
+          gh release upload v2.7.4 "$INSTALLER"
