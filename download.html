@@ -3,16 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Download Aftertone v2.7.3 for Windows 10 or 11 (x64). Per-user Windows installer." />
-    <meta property="og:title" content="Download Aftertone v2.7.3" />
-    <meta property="og:description" content="Download Aftertone v2.7.3 for Windows 10 or 11 (x64). Per-user Windows installer." />
+    <meta name="description" content="Download Aftertone v2.7.4 for Windows 10 or 11 (x64). Per-user Windows installer." />
+    <meta property="og:title" content="Download Aftertone v2.7.4" />
+    <meta property="og:description" content="Download Aftertone v2.7.4 for Windows 10 or 11 (x64). Per-user Windows installer." />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Download Aftertone v2.7.3</title>
-    <script>
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    </script>
+    <title>Download Aftertone v2.7.4</title>
     <link rel="stylesheet" href="./src/styles/tokens.css" />
     <link rel="stylesheet" href="./src/styles/base.css" />
     <link rel="stylesheet" href="./src/styles/sky.css" />
@@ -21,32 +17,6 @@
     <link rel="stylesheet" href="./src/styles/responsive.css" />
   </head>
   <body>
-    <!-- Preloader -->
-    <div id="preloader">
-      <div class="preloader-pill">
-        <div class="vinyl"></div>
-        <span>Loading Aftertone</span>
-      </div>
-    </div>
-    <script>
-      (function() {
-        window.__dismissPreloader = function() {
-          var p = document.getElementById('preloader');
-          if (p && !p.__dismissed) {
-            p.__dismissed = true;
-            p.classList.add('dismissed');
-            p.style.display = 'none';
-            p.style.pointerEvents = 'none';
-            p.style.visibility = 'hidden';
-            if (p.parentNode) {
-              p.parentNode.removeChild(p);
-            }
-          }
-        };
-        setTimeout(window.__dismissPreloader, 300);
-      })();
-    </script>
-
     <!-- Fixed header -->
     <header class="navbar">
       <div class="nav-left">
@@ -54,7 +24,7 @@
           <div class="brand-pill">
             <div class="ringed-disc"></div>
             <span>Aftertone</span>
-            <span class="version-pill">v2.7.3</span>
+            <span class="version-pill">v2.7.4</span>
           </div>
         </a>
         <span class="back-text">&larr; Back to home</span>
@@ -66,12 +36,12 @@
 
     <main class="container" style="padding-top: 120px; padding-bottom: 120px; max-width: 680px;">
       <h1 class="download-hed">Download Aftertone.</h1>
-      <p class="download-sub">Aftertone v2.7.3 for Windows. The installer sets up Aftertone for your Windows account.</p>
+      <p class="download-sub">Aftertone v2.7.4 for Windows. The installer sets up Aftertone for your Windows account.</p>
 
       <div class="download-cta" style="margin: 32px 0;">
-        <a href="https://github.com/kernelneev/dummy-aftertone-site/releases/download/v2.7.3/Aftertone-2.7.3-Windows-x64-Setup.exe" class="btn-download" style="display:inline-flex; align-items:center; gap:10px; width:100%; justify-content:center;">
-          Aftertone-2.7.3-Windows-x64-Setup.exe
-          <span style="font-size:var(--text-xs); opacity:0.7;">&darr; 125.3 MB</span>
+        <a href="https://github.com/kernelneev/dummy-aftertone-site/releases/download/v2.7.4/Aftertone-2.7.4-Windows-x64-Setup.exe" class="btn-download" style="display:inline-flex; align-items:center; gap:10px; width:100%; justify-content:center;">
+          Aftertone-2.7.4-Windows-x64-Setup.exe
+          <span style="font-size:var(--text-xs); opacity:0.7;">&darr; 126.2 MB</span>
         </a>
       </div>
 
@@ -80,7 +50,7 @@
       </div>
 
       <div class="sha-badge" style="max-width:100%; margin-top:24px; display:inline-flex; align-items:center; gap:10px; font-size:var(--text-xs); color:var(--ink-tertiary); background:var(--bg-surface-subtle); border:1px solid var(--border-subtle); border-radius:var(--radius-full); padding:8px 14px;">
-        <span style="font-family:var(--font-mono); color:var(--ink-primary); overflow-wrap:anywhere; min-width:0;">454e55cdea77fa4a7d5373d1e97bfe13b30ab76ec1cb09f778d1b500e3effc1b</span>
+        <span style="font-family:var(--font-mono); color:var(--ink-primary); overflow-wrap:anywhere; min-width:0;">cea09870c9197992935a10d0c2358543667d38abb83669b4098e45895507cd05</span>
         <span style="font-size:0.65em; text-transform:uppercase; letter-spacing:0.08em;">sha-256</span>
       </div>
 
@@ -114,22 +84,23 @@
 
       <section class="onboarding" style="margin-top:40px;">
         <h2 class="download-hed" style="font-size:var(--text-h2); margin-bottom:12px;">Release notes</h2>
-        <p>Release v2.7.3 &middot; Windows 10 or 11 on x64. Verified on Windows 11 Home x64, build 26300.</p>
+        <p>Release v2.7.4 &middot; Windows 10 or 11 on x64. Verified on Windows 11 Home x64, build 26300.</p>
         <ul style="margin-top:12px; padding-inline-start:1.25em;">
-          <li>Automatic lyric lookup follows Spotify and other Windows media sessions without an extra account or setup.</li>
-          <li>Desktop Lyrics and Clock Player share cached results, with recording-aware fallback matching.</li>
+          <li>The floating screen-edge tab is removed. Brightness remains in Sound and Devices &amp; Weather.</li>
+          <li>Desktop Lyrics and Clock Player share Spotify results and give the matching recording priority when editions differ.</li>
           <li>Word-synced Lyricsfile, line-synced and plain lyrics use the same playback clock.</li>
-          <li>Confirmed misses show Lyrics unavailable. Temporary failures offer Retry lyrics.</li>
+          <li>Temporary lookup failures retry once automatically. Confirmed misses show Lyrics unavailable.</li>
           <li>Includes Word Zoom, Cutout Collage and Cyan Block, with existing live wallpaper and seeking support.</li>
           <li>Setup upgrades per user and preserves settings, imported sound packs and Shelf references.</li>
         </ul>
-        <p>The installer is 125,306,759 bytes.</p>
-        <p><a href="/releases/v2.7.3/Aftertone-2.7.3-Windows-x64-Setup.exe.sha256">Download the SHA-256 checksum</a></p>
+        <p>The installer is 126,227,217 bytes.</p>
+        <p><a href="/releases/v2.7.4/Aftertone-2.7.4-Windows-x64-Setup.exe.sha256">Download the SHA-256 checksum</a></p>
         <p><a href="/aftertonecontext.md">Current engineering handoff</a></p>
+        <p><a href="https://github.com/kernelneev/dummy-aftertone-site/releases/tag/v2.7.3">Previous verified release (v2.7.3)</a></p>
       </section>
     </main>
 
-    <script type="module" src="./src/scripts/intersection-observer.js"></script>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/scripts/modals.js"></script>
+
   </body>
 </html>

@@ -2,20 +2,20 @@
 
 ## Start here
 
-This document describes the December 4, 2026 working source on branch `aftertone/word-zoom` in the private repository https://github.com/kernelneev/aftertone-private-backup. The build version is **2.7.3**. Build the release from its immutable `v2.7.3` tag. The preceding installer was `v2.7.2` at `7981dc2`, based on verified source `f95f886`. The older release baseline is `v2.7.1` at `3f33dc1`, followed by November 28 documentation at `e844be9`. The Word Zoom branch began at `54bd0e1`. Use `git rev-parse HEAD` for the exact current revision. The historical November 28 handoff remains in [context.md](context.md).
+This document describes the **2.7.4** Windows build on branch `work/typie-avatar` in the private repository https://github.com/kernelneev/aftertone-private-backup. Use `git rev-list -n 1 v2.7.4` to resolve the release source. The verified public 2.7.3 rollback is built from `68d317ec`. The historical November 28 handoff remains in [context.md](context.md).
 
 This branch includes the later lyrics and shared Clock Player backdrop changes. It does not add Word Cascade or Ember. Both names were explicitly checked in this checkout and are absent from its selectable features. Prior chat requests do not establish that a feature was implemented.
 
-Start the next pass with the remaining native resize frame gaps and the Clock Player physical Esc hold check. Measure native bounds separately from WebView animation frames. The detailed measured results and limitations appear below. The final Windows Esc input retry passed after the older instance was closed.
+Start the next performance pass with the remaining native resize gaps on an integrated-GPU laptop. Measure native bounds separately from WebView animation frames. See [2.7.4 release checks](docs/release-2.7.4.md).
 
 ## Build and run
 
-Use Windows x64 with .NET Framework 4.8, Windows PowerShell 5.1, the Framework64 C# compiler, Windows WinMetadata under System32, Git, Node 22.12 or newer, npm, and WebView2 Evergreen. Python Windows interaction checks use Python 3.11, Pillow and psutil. FFmpeg and ffplay supply disposable audio and video fixtures. Internet access is needed for pinned npm and NuGet dependencies.
+Use Windows x64 with .NET Framework 4.8, Windows PowerShell 5.1, the Framework64 C# compiler, Windows WinMetadata under System32, Git, Node 22.12 or newer, npm, WebView2 Evergreen, and Rust/Cargo with the x64 Windows MSVC toolchain and linker. Python Windows interaction checks use Python 3.11, Pillow and psutil. FFmpeg and ffplay supply disposable audio and video fixtures. Internet access is needed for locked npm, NuGet and Cargo dependencies.
 
 ```powershell
 git clone https://github.com/kernelneev/aftertone-private-backup.git
 Set-Location aftertone-private-backup
-git switch aftertone/word-zoom
+git switch --detach v2.7.4
 npm ci
 npm run build
 npm start
@@ -36,7 +36,14 @@ npm run portable
 npm run installer
 ```
 
-Portable output is `release/Aftertone-2.7.3-Windows-x64.exe`. Installer output is `release/installer/Aftertone-2.7.3-Windows-x64-Setup.exe`. The package is unsigned. Runtime provisioning belongs to the installer pipeline. Run one native interaction harness at a time because they share an isolated QA profile and the Windows pointer.
+Portable output is `release/Aftertone-2.7.4-Windows-x64.exe`. Installer output is `release/installer/Aftertone-2.7.4-Windows-x64-Setup.exe`. The package is unsigned. Runtime provisioning belongs to the installer pipeline. Run one native interaction harness at a time because they share an isolated QA profile and the Windows pointer.
+
+## 2.7.4 release changes
+
+- The former screen-edge window, hit area, private renderer and Settings toggle are removed. Existing profiles may still contain the old preference. Sound and Devices & Weather continue to route brightness through the same native provider.
+- Native resize frames reuse the Beat Glow footprint refresh in the same frame. Playback starts and pauses resize the compact pill around its center. See [AVATAR.md](AVATAR.md) for cursor tracking, gesture reactions, the visible Settings preview handoff and upstream attribution.
+- Automatic lyrics keep one shared cache and in-flight lookup. Unrealistic Windows durations no longer reject valid recordings. Matching recording metadata wins ahead of timing quality across different editions. A transient failure schedules one same-track retry after three seconds or the provider's Retry-After, whichever is later. Confirmed misses stay unavailable and manual retries remain available after a temporary error.
+- The agent engine and hooks replaced after 2.7.3 are mapped in the repository's agent documentation. Aftertone's installer includes the Rust relay and its license. The Windows app remains unsigned.
 
 ## Automatic lyrics recovery in 2.7.3
 
