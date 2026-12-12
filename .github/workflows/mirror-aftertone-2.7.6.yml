@@ -1,0 +1,31 @@
+name: Mirror verified Aftertone 2.7.6 installer
+on:
+  push:
+    branches: [release/upload-v2.7.6]
+    paths: [.github/workflows/mirror-aftertone-2.7.6.yml]
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      INSTALLER: Aftertone-2.7.6-Windows-x64-Setup.exe
+      EXPECTED_SHA256: 5604f7899581d63383a75a720ea7a2a0ae72dd5f12cf62e151c79daaf9b568c4
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check out the release patch
+        uses: actions/checkout@v4
+      - name: Reconstruct and verify the installer
+        run: |
+          curl --fail --location --retry 2 --silent --show-error --output baseline.exe "https://njtavuztiosfch0j.public.blob.vercel-storage.com/releases/v2.7.4/Aftertone-2.7.4-Windows-x64-Setup.exe"
+          printf '%s  baseline.exe\n' 'cea09870c9197992935a10d0c2358543667d38abb83669b4098e45895507cd05' | sha256sum --check
+          zstd --decompress --patch-from=baseline.exe patches/aftertone-2.7.6.zst -o "$INSTALLER"
+          test "$(wc -c < "$INSTALLER")" -eq 126249870
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$INSTALLER" | sha256sum --check
+      - name: Upload to GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view v2.7.6 --json isDraft --jq .isDraft)" = true
+          gh release upload v2.7.6 "$INSTALLER"
